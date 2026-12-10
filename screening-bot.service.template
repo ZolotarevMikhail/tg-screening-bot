@@ -1,0 +1,17 @@
+# Шаблон systemd-юнита. Не устанавливать вручную:
+# пути и пользователя подставляет install.sh.
+[Unit]
+Description=Telegram-бот скрининга кандидатов
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=__ПОЛЬЗОВАТЕЛЬ__
+WorkingDirectory=__ПАПКА__
+ExecStart=__ПАПКА__/venv/bin/python bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
